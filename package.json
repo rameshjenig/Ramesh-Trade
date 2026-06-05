@@ -1,0 +1,20 @@
+{
+  "name": "meridian-trading-desk-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Anthropic API proxy for the Meridian Markets trading desk. Keeps your API key server-side.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "sync": "node -e \"require('fs').copyFileSync('../trading-site.html','./trading-site.html');console.log('dashboard synced')\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

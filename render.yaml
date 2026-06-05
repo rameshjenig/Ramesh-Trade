@@ -1,0 +1,24 @@
+# Render Blueprint — deploys the proxy + dashboard as one Docker web service
+# with a persistent disk for the SQLite database.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: meridian-trading-desk
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter            # a paid plan is required for a persistent disk; "free" works but the DB resets on each deploy/restart
+    autoDeploy: false
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY   # set this as a SECRET in the Render dashboard (sync:false keeps it out of git)
+        sync: false
+      - key: APP_PASSWORD        # the access password the dashboard will ask for — set a strong value
+        sync: false
+      - key: DB_PATH
+        value: /data/meridian.db
+      - key: MODEL
+        value: claude-opus-4-8
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
